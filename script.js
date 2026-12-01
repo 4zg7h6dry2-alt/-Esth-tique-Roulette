@@ -22,7 +22,7 @@ const OLD=[
 ];
 
 
-const mk=(n,d,hx,nm,ob)=>{const hs=hx.split(' '),ns=nm.split('|');return [n,d,hs.map((x,i)=>['#'+x,ns[i]]),ob.split('|')]};
+const mk=(n,d,hx,nm,ob,ad)=>{const hs=hx.split(' '),ns=nm.split('|'),pal=hs.map((x,i)=>['#'+x,ns[i]]);return ad?[n,d,pal,ob.split('|'),null,ad]:[n,d,pal,ob.split('|')]};
 const ao=(n,old,hx,nm)=>{const o=OLD.find(x=>x[0]===old);return mk(n,o[1],hx,nm,o[3].join('|'))};
 const A=[
 ao("Dark Academia","Dark Academia","2B2118 5C4033 C2B280 1C1917","Espresso|Mahogany|Aged Parchment|Fountain Ink"),
@@ -127,6 +127,35 @@ ao("Brutalism","Brutalist Concrete","8D99AE 2B2D42 EDF2F4 4A4E69","Raw Concrete|
 mk("Maximalism","Ruby velvet, peacock teal, and every wall covered in something wonderful.","9B2226 005F73 EE9B00 5F0F40","Ruby Velvet|Peacock Teal|Marigold|Plum","Mismatched gallery wall|Patterned velvet armchair|Stack of antique books")
 ];
 [["Wabi-Sabi","Wabi-Sabi"],["Desert Western","Desert Western"],["Scandi Hygge","Scandi Hygge"],["Space Age Retro","Space Age Retro"],["Mermaidcore","Pearl Tide"],["Kidcore","Toybox"],["Forest Witchcore","Forest Witch"]].forEach(p=>{const o=OLD.find(x=>x[0]===p[0]);A.push([p[1],o[1],o[2],o[3]])});
+
+{const wi=A.findIndex(a=>a[0]==='Wabi-Sabi');A[wi]=mk("Wabi-Sabi","Quiet Japanese philosophy finding beauty in imperfection, asymmetry, and natural aging.","8D877D D8D2C5 5C5346 3A4F41","Weathered Stone|Raw Linen|Aged Cedar|Tea Moss","Kintsugi ceramic bowl|Rough linen cloth|Dried branch in a clay vase")}
+const D1="2026-12-01";
+[
+["French New Wave","Effortless Parisian cinema, existential café conversations, and monochrome street photography.","1C1C1C D90429 F8F9FA 6C757D","Beret Black|Rouge Lip|Breton White|Cobblestone","Striped Breton shirt|Vintage film reel|Porcelain espresso cup"],
+["Mediterranean Summer","Sun-drenched coastal villages, citrus groves, and slow afternoon lunches by the sea.","0077B6 FFFFFF FFB703 C66B3D","Aegean Blue|Whitewash|Amalfi Lemon|Terracotta Tile","Woven straw sunhat|Ceramic olive oil cruet|Leather sandals"],
+["Japandi","Harmonious fusion of Japanese rustic minimalism and Scandinavian functional warmth.","EAE2D6 C2A887 2B2B2B 7D8471","Warm Shoji|Pale Bamboo|Sumi Ink|Matcha Sage","Low oak floor table|Paper lantern|Stoneware matcha whisk bowl"],
+["English Countryside","Misty rolling hills, heritage tweed, muddy Wellington boots, and historic manor gardens.","2D4739 6B4423 C2B280 8B2635","Barbour Green|Saddle Brown|Oatmeal Wool|Pheasant Plum","Waxed cotton jacket|Brass walking stick|Plaid wool lap blanket"],
+["Tuscan Villa","Warm golden stone, cypress trees, vineyard harvests, and rustic candlelit feasts.","D4A373 556B2F 722F37 F4EFE6","Limestone|Olive Grove|Chianti Red|Parchment","Woven wicker wine bottle|Hand-painted ceramic platter|Wrought-iron candelabra"],
+["Moroccan Riad","Intricate geometric zellige tilework, courtyard fountains, spiced tea, and warm desert twilight.","C85A32 1D4E89 E09F3E F4F1DE","Marrakech Clay|Majorelle Blue|Saffron|Plaster","Pierced brass lantern|Silver mint teapot|Patterned kilim cushion"],
+["Nordic Hygge","Cozy Danish contentment built on candlelight, soft woolens, and shelter from winter winds.","F5F0E6 8D7B68 D4A373 4A5568","Cream Knit|Driftwood|Candle Glow|Winter Dusk","Cluster of pillar candles|Sheepskin throw rug|Stoneware mug of cocoa"],
+["Alpine Chalet","Crisp mountain air, carved timber balconies, après-ski firesides, and snow-dusted peaks.","5C2C16 D90429 F8F9FA 1B263B","Pine Timber|Ski Sweater Red|Fresh Powder|Alpine Night","Wooden snowshoes|Enamel fondue pot|Patterned wool mittens"],
+["Hacienda","Sun-baked adobe courtyards, carved dark wood, wrought iron, and vibrant desert bougainvillea.","E6CCB2 9B2226 3D2B1F 2A9D8F","Adobe Sand|Bougainvillea|Mesquite Wood|Talavera Teal","Carved wooden door|Hammered copper pitcher|Woven agave rug"],
+["Kyoto Twilight","Rain-slicked lantern alleys, wooden machiya townhouses, and quiet evening temple bells.","1A1A2E E94560 4A3B32 D8CFC4","Indigo Dusk|Paper Lantern|Cedar Lattice|Shoji Mist","Oiled paper umbrella|Wooden geta sandals|Brass temple bell"],
+["Parisian Haussmann","Ornate wrought-iron balconies, herringbone parquet floors, marble fireplaces, and afternoon light.","F4F1DE 2B2D42 D4AF37 8D99AE","Limestone Cream|Iron Balcony|Gilded Mirror|Zinc Roof","French press coffee maker|Gilt-framed mirror|Linen-bound novel"],
+["Scottish Highlands","Wind-swept heather moors, dramatic lochs, ancestral tartans, and ancient stone ruins.","4A3B5C 2D4739 6C757D 8C2F39","Heather Purple|Peat Moss|Granite Cairn|Tartan Claret","Heavy tartan wool shawl|Silver flask|Weathered leather hiking boots"],
+["Venetian Carnival","Mysterious masquerade balls, gilded canals, velvet cloaks, and theatrical secrecy.","590D22 D4AF37 0D1B2A F8F9FA","Venetian Crimson|Mask Gold|Canal Night|Porcelain","Hand-painted filigree mask|Velvet cape|Brass gondola lantern"],
+["Greek Island","Sun-bleached cliffs, cobalt domes, bougainvillea vines, and breezy linen afternoons.","FFFFFF 00509D E07A5F 80B918","Chalk White|Cycladic Blue|Clay Pot|Olive Leaf","Woven market basket|Ceramic evil-eye charm|Leather-bound travel sketchpad"],
+["Victorian Conservatory","Humid glasshouses, rare tropical ferns, wrought-iron filigree, and botanical collection.","2D4739 A8DADC 36454F E5DEC9","Fern Frond|Misted Glass|Cast Iron|Seed Packet","Copper watering can|Glass cloche dome|Wooden plant labels"],
+["Bauhaus","Primary colors, functional geometric forms, tubular steel, and modernist architectural clarity.","D90429 00509D FFB703 F8F9FA","Bauhaus Red|Primary Blue|Signal Yellow|Gallery White","Chrome cantilever chair|Geometric wall poster|Drafting compass"],
+["Chinoiserie","Hand-painted silk wallpapers, blue-and-white porcelain, pagoda motifs, and lush garden scenes.","1D4E89 FFFFFF 8FA998 D4AF37","Cobalt Glaze|Porcelain White|Celadon|Gilt Lacquer","Blue-and-white ginger jar|Painted silk folding fan|Lacquered jewelry box"],
+["American Diner","Chrome booths, neon open signs, checkerboard floors, and late-night cherry milkshakes.","D90429 48CAE4 F8F9FA 121212","Vinyl Red|Aqua Booth|Milkshake White|Checker Black","Glass milkshake cup|Chrome napkin dispenser|Jukebox table selector"],
+["Desert Adobe","Minimalist Southwestern warmth, smooth plaster curves, desert cacti, and sunset terracotta.","D4A373 F4EFE6 606C38 BC6C25","Sunlit Clay|White Plaster|Saguaro Green|Canyon Rust","Woven cactus-silk pillow|Clay chiminea|Turquoise silver ring"],
+["Medieval Illuminated","Gold-leaf manuscripts, stone abbey cloisters, heraldic tapestries, and candlelight.","780000 1D3557 D4AF37 E9DEC8","Vermilion Ink|Ultramarine|Gold Leaf|Vellum","Goose-quill pen|Illuminated prayer book|Heavy iron ring of keys"],
+["Renaissance Painter","Chiaroscuro shadows, rich oil pigments, velvet doublets, and classical marble studios.","590D22 2B2118 C5A059 D8CFC4","Venetian Lake|Umber Shadow|Ochre Gold|Carrara Marble","Wooden paint palette|Lapis lazuli mortar|Draped velvet cloth"],
+["Baroque Opulence","Dramatic theatrical contrast, heavy gilding, sculptural curves, and royal grandeur.","121212 D4AF37 630D16 F4F1DE","Dramatic Shadow|Ormolu Gold|Royal Crimson|Ivory Silk","Ornate gilt candelabra|Carved marble bust|Brocade armchair"],
+["Pre-Raphaelite","Flowing auburn hair, medieval Arthurian romance, lush wildflower meadows, and jewel tones.","2D4739 9B2226 D4A373 E8D5D5","Forest Emerald|Auburn Silk|Golden Halo|Blush Lily","Crown of woven meadow flowers|Medieval tapestry|Hammered silver goblet"],
+["Gilded Age","New York mansion ballrooms, crystal chandeliers, tailored evening tails, and champagne towers.","E5C158 0D1B2A F8F9FA 6C757D","Champagne Gold|Midnight Tailcoat|Ostrich Plume|Silverware","Mother-of-pearl opera glasses|Crystal champagne coupe|Engraved calling card"]
+].forEach(r=>A.push(mk(r[0],r[1],r[2],r[3],r[4],D1)));
 const h=(n,d,w,v,y,hx,nm,pr)=>{const H=hx.split(' '),N=nm.split('|');return [n,d,H.map((x,i)=>['#'+x,N[i]]),pr.split('|'),{w:w,v:v,d:y}]};
 const H=[
 h("Spider-Man","Spandex, web-lines, and a friendly neighborhood skyline.","Marvel","Classic",1962,"D71920 1560BD 171717 FFFFFF","Spandex Red|Skyline Blue|Web-Line Black|Mask-Eye White","Wrist web-shooters|Press-pass camera|Patched mask"),
@@ -210,6 +239,64 @@ h("Pekkle","A tap-dancing duckling in a blue tee with a big laugh.","Sanrio","Cl
 h("Cogimyun","A flour fairy floating through a bakery dusted in soft powder.","Sanrio","Classic",2015,"F1E8E0 D8B9B0 C6B9D9 E8D5A9","Flour White|Dusty Mauve|Lilac Dust|Wheat Gold","Flour sack|Onigiri rice ball|Tiny fried-shrimp toy"),
 h("Nya Ni Nyu Nye Nyon","Five kitten siblings in one pink-and-cream living room, and nobody is asleep.","Sanrio","Classic",1984,"E8A6B7 F2E5D5 B5C7D8 D6B77C","Rose Whisker|Cream Nap|Pale Yarn Blue|Honey Collar","Ball of yarn|Tiny cushion|Cat-bell collar")
 ];
+
+const ha=(...a)=>{const e=h(...a);e[5]="2026-12-01";return e};
+[
+ha("Doctor Occult","A rain-slicked Depression-era street, a trench coat pulled tight, and a mystery waiting under the lamp.","DC","Classic",1935,"1B263B 780000 D4AF37 495057","Midnight Trench|Mystic Cloak|Talisman Gold|Fog Grey","Felt noir fedora|Gold pocket talisman|Leather-bound notebook"),
+ha("Red Tornado (Ma Hunkel)","Scrappy neighborhood heroics, kitchen-sink style, with a golden heart under a cooking pot.","DC","Classic",1940,"C1121F 6C757D 2D6A4F E9C46A","Long-John Red|Cooking Pot Steel|Cloak Green|Flannel Cream","Enamel cooking pot|Red flannel union suit|Clothesline rope"),
+ha("The Crimson Avenger","Pulp-era midnight drives along Art Deco boulevards in a crimson cape and a sleek roadster.","DC","Classic",1938,"800020 121212 FFB703 D8CFC4","Crimson Cape|Slouch Hat Black|Gaslight Amber|Silk Scarf","Crimson slouch hat|Silk scarf|Leather driving gloves"),
+ha("Black Orchid","A quiet 1970s mystery in violet and gold, with a flower at its center.","DC","Classic",1973,"3A0CA3 FFB703 121212 2D6A4F","Orchid Violet|Petal Gold|Shadow Bodysuit|Greenhouse Leaf","Black orchid corsage|Violet silk cape|Gold pendant"),
+ha("Nightshade","Mod-era spy glamour that slips in and out of the shadows.","DC","Classic (Eve Eden)",1966,"0A0A0A 4A4E69 F8F9FA 7209B7","Shadow Dimension|Dusk Slate|Mod Collar|Portal Violet","Black velvet headband|Round black sunglasses|Folded dossier"),
+ha("B’wana Beast","1960s jungle adventure under a bright savanna sun, with a horned helmet.","DC","Classic",1967,"BC6C25 121212 D90429 606C38","Savanna Ochre|Mask Black|Helm Accent|Jungle Canopy","Horned helmet|Red-tinted goggles|Safari field journal"),
+ha("The Creeper","Kinetic neon-yellow street theater with a manic laugh and a fluffy red boa.","DC","Classic",1968,"FFBE0B D90429 2D6A4F 121212","Ditko Yellow|Shearling Red|Glove Green|Manic Shadow","Fluffy red boa|TV press badge|Green gloves"),
+ha("Space Cabbie","Atomic-age optimism and a checkered cab cruising the asteroid belt.","DC","Classic",1954,"FFBE0B 121212 0077B6 C0C0C0","Checker Yellow|Checker Black|Nebula Blue|Chrome Fin","Visored dispatcher cap|Chrome thermos|Fare meter box"),
+ha("Shade, the Changing Man","Surreal, sharp-edged dimensional paranoia, drawn in Ditko style.","DC","Classic",1977,"FF5400 FFBE0B 00509D 121212","M-Vest Orange|Warp Yellow|Meta-Zone Blue|Void Black","Orange vest|Geometric paperweight cube|Brass pocket compass"),
+ha("Amethyst","1980s high fantasy with amethyst armor, winged horses, and a court full of secrets.","DC","Classic (Princess of Gemworld)",1983,"7B2CBF E0AAFF FFFFFF D4AF37","Gemworld Amethyst|Starlight Lilac|Pegasus White|Royal Diadem","Amethyst pendant|Gold diadem|Silver sword"),
+ha("Vixen","Runway glamour and amber animal-spirit energy, Detroit in 1981.","DC","Classic (Mari McCabe)",1981,"FF9F1C 3D2B1F D4AF37 F4E4BA","Tantu Amber|Sable Bodysuit|Totem Gold|Runway Cream","Gold totem necklace|Fashion magazine|Amber ring"),
+ha("Dr. Light (Kimiyo Hoshi)","Crisp cosmic-physics heroism in starlight white and solar flare gold.","DC","Classic",1985,"FFFFFF 0D1B2A FFBE0B 48CAE4","Starlight White|Cosmos Navy|Photon Gold|Astral Cyan","White cape|Observatory star chart|Navy lab coat"),
+ha("Looker","Glam-punk 1980s attitude with neon-pink shades and a hint of vampire mystique.","DC","Classic (Emily Briggs)",1985,"FF007F 00BBF9 121212 E0AAFF","Psychic Magenta|Electric Cyan|Club Black|Telepathic Glow","Pink tinted sunglasses|Metallic headband|Crystal pendant"),
+ha("Aztek","1990s Mesoamerican-futurist armor in gold and jade, with a solar prophecy.","DC","Classic",1996,"D4AF37 2D6A4F FFFFFF 121212","Quetzalcoatl Gold|Jade Armor|Solar White|Obsidian Visor","Gold winged helmet|Jade pendant|Obsidian hand mirror"),
+ha("Extraño","A flamboyant rainbow-silk fortune teller with a worn tarot deck and a big theatrical heart.","DC","Classic (Gregorio de la Vega)",1988,"9D4EDD FF5400 00B4D8 D4AF37","Mystic Violet|Marigold Silk|Turquoise Scarf|Fortune Gold","Rainbow silk sash|Worn tarot deck|Silver ring"),
+ha("Sandman (Wesley Dodds)","Moody neo-noir in 1938 New York, with green gas and dim streetlamps.","DC","Sandman Mystery Theatre (1993)",1939,"2D4739 5C4033 B5835A 1A1A1A","Sleep-Gas Green|Trench Leather|Mask Brass|Night Alley","Brass-and-leather gas mask|Folded 1938 newspaper|Green glass bottle"),
+ha("Starman (Jack Knight)","Antique-shop cool: leather jackets, tin toys, and a sheriff’s star.","DC","Classic",1994,"1C1C1C D4AF37 00F0FF 8D5B4C","Vintage Leather|Sheriff Star Gold|Cosmic Rod Glow|Antique Wood","Vintage leather jacket|Tin space toy|Yellow aviator glasses"),
+ha("Ragman","Patchwork urban mysticism, stitched from tattered rags and old souls.","DC","1991 Reboot",1976,"3A4F41 6B4423 C2B280 00FF87","Tattered Moss|Patchwork Brown|Burlap Stitch|Soul Glow","Patchwork cloak|Pawnshop ledger|Brass menorah"),
+ha("Phantom Stranger","A trench-coat enigma wrapped in cigarette smoke and midnight blue.","DC","Books of Magic (1990s)",1952,"1B263B 6C757D E9ECEF 0D1B2A","Stranger Navy|Shadow Mist|Collar White|Abyssal Blue","Navy fedora|Silver medallion|Silver lighter"),
+ha("Resurrection Man","A gritty road trip where every death hands you a strange new gift.","DC","Classic (Mitch Shelley)",1997,"3D312E 590D22 8D99AE 00B4D8","Roadworn Coat|Resurrection Crimson|Highway Fog|Spark Blue","Scuffed leather duster|Tattered highway map|Silver pocket watch"),
+ha("The Question (Renee Montoya)","Hardboiled modern noir in a cobalt trench coat, always one step behind the case.","DC","Renee Montoya (2006)",1992,"1D4E89 E6CCB2 121212 FF9F1C","Cobalt Trench|Faceless Mask|Fedora Band|Streetlight Amber","Cobalt trench coat|Detective’s notepad|Black fedora"),
+ha("Traci Thirteen","Early-2000s urban witch fashion: gothic lace, striped sleeves, and neon city magic.","DC","Classic",2003,"121212 7209B7 D90429 ADB5BD","Goth Lace|Urban Hex Violet|Streak Crimson|Sidewalk Grey","Striped arm warmers|Silver keychain|Black lace choker"),
+ha("Bunker","Joyful pop heroism in magenta, violet, and fresh white streetwear.","DC","Classic (Miguel Barragan)",2011,"FF007F 5A189A FFFFFF 121212","Psionic Brick Pink|Royal Violet|Crisp Jacket|Visor Trim","Purple bomber jacket|Sticker-covered phone case|Pink enamel pin"),
+ha("Sideways","Late-2010s streetwear with a glowing cyan crack through it, streamed live.","DC","Classic (Derek James)",2018,"090A0F 00F0FF FFFFFF 495057","Rift Black|Dimensional Cyan|Suit Trim|Concrete","Sleeveless athletic hoodie|Phone tripod|Cyan-lens sunglasses"),
+ha("Jinny Hex","A modern Western inheritance: a pickup truck, a denim jacket, and cursed silver spurs.","DC","Classic",2019,"3B5998 6B4423 C0C0C0 800020","Worn Denim|Saddle Leather|Cursed Silver|Bandana Red","Denim jacket|Red bandana|Tarnished silver spurs"),
+ha("Blue Beetle (Jaime Reyes)","Cobalt armor and glowing plasma energy, with El Paso teen spirit.","DC","Jaime Reyes (2006)",2006,"0077B6 121212 00F0FF FF9F1C","Scarab Cobalt|Exoskeleton Black|Plasma Cyan|Desert Sunset","High-school backpack|Cobalt jacket|Scarab-shaped pendant"),
+ha("Starfire","Sunburst joy in magenta and emerald, with endless cosmic curiosity.","DC","Teen Titans (2003)",1980,"FF007F 00FF87 FF5400 7209B7","Tamaranean Magenta|Starbolt Green|Fiery Hair Orange|Boot Violet","Silver arm cuffs|Jar of mustard|Violet boots"),
+ha("Beast Boy","Playful green mischief, video games, tofu burritos, and very loud sneakers.","DC","Teen Titans (2003)",1965,"38B000 7209B7 121212 FFBE0B","Shapeshifter Green|Doom Patrol Purple|Suit Black|Tofu Taco Gold","Handheld game console|Chunky purple sneakers|Comic book stack"),
+ha("Impulse","Hyper-kinetic 1990s chaos in oversized goggles and unstoppable snack energy.","DC","Classic (Bart Allen)",1994,"D90429 FFFFFF FFBE0B 00B4D8","Speedster Red|Tornado White|Goggle Yellow|Speed-Force Spark","Yellow-tinted goggles|Bag of snacks|Lightning-bolt sneakers"),
+ha("Stargirl","All-American optimism in royal blue, crimson, and stars.","DC","Classic (Courtney Whitmore)",1999,"00509D D90429 FFFFFF FFBE0B","Star-Spangled Blue|Stripe Red|Star White|Cosmic Staff Gold","Gold star hair clips|Cheer megaphone|Varsity jacket"),
+ha("Supergirl (Animated)","Breezy, sunny Kryptonian spunk with a white crop top and a flying red cape.","DC","Animated Series (1996)",1959,"0077B6 D90429 FFFFFF FFBE0B","Krypton Blue|Cape Crimson|Crop-Top White|Shield Yellow","White headband|Red cape|Gold crest necklace"),
+ha("Plastic Man","Cartoon slapstick stretched into red spandex and white wraparound shades.","DC","Classic",1941,"D90429 FFBE0B 121212 FFFFFF","Elastic Red|Belt Yellow|Trunks Black|Goggle White","White wraparound sunglasses|Yellow utility belt|Accordion spring toy"),
+ha("Harley Quinn","Chaotic, bubbly Gotham mischief in diamond-patterned red and black.","DC","Classic Jester (1999)",1992,"D90429 121212 FFFFFF FFBE0B","Jester Crimson|Domino Black|Greasepaint White|Pom-Pom Gold","Wooden carnival mallet|Jester cap|Cork-gun toy pistol"),
+ha("Harley Quinn (Rebirth)","Punk-pop bubblegum anarchy on neon roller skates.","DC","Roller Derby (2016)",1992,"FF007F 00BBF9 121212 FFFFFF","Bubblegum Pink|Electric Blue|Shorts Black|Tee White","Painted baseball bat|Quad roller skates|Spiked choker"),
+ha("Batgirl","DIY hipster-vigilante cool, with a purple moto jacket and a snap-on yellow cape.","DC","Burnside (2014)",1967,"5A189A FFBE0B 121212 00B4D8","Burnside Purple|Snap-Cape Yellow|Combat Boot Black|Smartphone Glow","Cropped purple leather jacket|Black combat boots|Phone in a bat-ear case"),
+ha("Spoiler","Plucky Gotham street smarts wrapped in eggplant purple and canary yellow.","DC","Classic (Stephanie Brown)",1992,"7209B7 FFBE0B 121212 F4A261","Spoiler Violet|Lining Yellow|Cowl Black|Waffle Gold","Purple hooded jacket|Plate of diner waffles|Yellow scarf"),
+ha("Nightwing (Disco Collar)","Flamboyant 1980s acrobat flair, with a plunging collar and sky-blue stripes.","DC","Disco Collar (1984)",1984,"0077B6 FFBE0B 121212 48CAE4","Sky-Blue Stripe|Disco Collar Gold|Acrobat Black|Trapeze Cyan","High-collared tunic|Escrima sticks|Chalk bag"),
+ha("Nightwing (Blüdhaven)","Sunny, sleek acrobat optimism with a three-legged pup at his side.","DC","Blüdhaven (2021)",1984,"00B4D8 0D1B2A FF9F1C FFFFFF","Electric Fingerstripe|Midnight Suit|Blüdhaven Sun|Bitewing Fur","Red dog collar|Escrima sticks|Navy hoodie"),
+ha("Red Hood","Rebellious punk swagger in a sleeveless red hoodie and a white domino mask.","DC","Outlaws (2018)",1983,"D90429 FFFFFF 2B2D42 ADB5BD","Hoodie Crimson|Domino Mask|Armored Vest|Steel Crowbar","Sleeveless red hoodie|White domino mask|Steel crowbar"),
+ha("Arsenal","Sun-soaked outlaw swagger in a backward red trucker cap.","DC","Outlaws (2011)",1941,"D90429 FF9F1C 121212 ADB5BD","Trucker Cap Red|Mirrorshades Amber|Tank Top Black|Compound Bow","Red trucker cap|Amber aviator sunglasses|Black tank top"),
+ha("Shazam","Golden-age thunderbolt joy in scarlet and gold, with a bright white cape.","DC","Classic (Billy Batson)",1940,"D90429 FFBE0B FFFFFF 00F0FF","Marvel Scarlet|Thunderbolt Gold|Heroic Cape|Living Lightning","Vintage radio microphone|Gold lightning-bolt pin|White tiger plush"),
+ha("Guy Gardner","Loud, pugnacious 1980s bravado in emerald green and a high-collared vest.","DC","Bowl-Cut Era (1985)",1968,"38B000 121212 FFFFFF FF5400","Willpower Emerald|Vest Black|Gauntlet White|Ginger Hair","Emerald ring|High-collared green vest|Aluminum baseball bat"),
+ha("Jessica Cruz","Heartfelt modern willpower in emerald green and white, with a sunny streak.","DC","Classic",2014,"00FF87 2D6A4F FFFFFF 121212","Emerald Construct|Lantern Green|Chestplate White|Mask Black","Green lantern ring|Potted succulent|White sneakers"),
+ha("Bumblebee","High-flying tech-genius spunk in marigold-and-black stripes.","DC","Classic (Karen Beecher)",1977,"FFBE0B 121212 CAF0F8 00B4D8","Bumblebee Yellow|Stripe Black|Translucent Wing|Sonic Sting Blue","Gold hoop earrings|Striped jacket|Translucent wing clips"),
+ha("Fire","Glamorous Brazilian supermodel-spy energy, white jumpsuits, and emerald flame.","DC","Classic (Beatriz da Costa)",1979,"00FF87 FFFFFF 2D6A4F FFBE0B","Emerald Flame|Spy Jumpsuit|Amazon Green|Rio Sun","White spy boots|Tropical sunglasses|Emerald flame brooch"),
+ha("Ice","Sweet, serene Nordic ice magic in icy blue, with snow-white fur trim.","DC","Classic (Tora Olafsdotter)",1988,"48CAE4 FFFFFF 0077B6 CAF0F8","Glacial Cyan|Snowdrift White|Nordic Blue|Frost Crystal","White fur-trimmed headband|Crystal pendant|Frost-blue scarf"),
+ha("Mister Miracle","Kirby-style psychedelic cosmic escapes in primary red, green, and yellow.","DC","Classic (Scott Free)",1971,"D90429 38B000 FFBE0B 00F0FF","Escape Artist Red|Kirby Green|Cape Yellow|Mother Box Glow","Yellow cape|Gold handcuffs|Green aviator goggles"),
+ha("Lobo","Over-the-top heavy-metal biker anarchy, with chains, leather, and a space dolphin.","DC","Main Man (1990)",1983,"121212 D90429 ADB5BD 00B4D8","Biker Leather|Crimson Eye|Chain Hook Steel|Space Dolphin Blue","Leather biker vest|Heavy chain|Toy space dolphin")
+].forEach(e=>H.push(e));
+{const put=(n,e)=>{const i=H.findIndex(x=>x[0]===n);H[i]=e};
+put("Booster Gold",ha("Booster Gold","Flashy 25th-century celebrity heroism in royal blue and gold-plated swagger.","DC","Classic",1986,"00509D FFBE0B FFFFFF 48CAE4","Showboat Blue|Booster Gold|Crisp Spandex|Forcefield Cyan","Gold-plated wristwatch|Visor goggles|Sponsor-logo jacket"));
+put("Zatanna",ha("Zatanna","Dazzling stage-magician glamour in a sharp black tuxedo and white bow tie.","DC","Classic",1964,"121212 FFFFFF 00F0FF D90429","Top-Hat Black|Tuxedo Shirt|Spell-Spark Cyan|Stage Velvet","Silk top hat|Black leather boots|Black fountain pen"));
+H.find(x=>x[0]==='Blue Beetle')[0]='Blue Beetle (Ted Kord)';
+H.find(x=>x[0]==='The Question')[0]='The Question (Vic Sage)';}
+
 const face=document.getElementById('face'),card=document.getElementById('card'),btn=document.getElementById('roll'),hint=document.getElementById('hint'),tab=document.getElementById('tab'),ktab=document.getElementById('ktab'),filters=document.getElementById('filters');
 const DECKS={
  aes:{items:A,btn:'Draw a card',title:'Your next world',sub:'Press the button and see what you land on.',tab:'Icons →',other:'hero'},
@@ -229,8 +316,12 @@ function theme(a){
   s.setProperty('--tape',hs[1]);
   s.setProperty('--ontape',lum(hs[1])>.5?'#2a2622':'#f7f2e8');
 }
+let seen=(()=>{try{return JSON.parse(localStorage.getItem('er-seen'))||[]}catch(e){return []}})();
+function isNew(a){return !!a[5]&&(Date.now()-Date.parse(a[5]))/864e5<=14&&seen.indexOf(deck+':'+a[0])<0}
+function markSeen(a){const k=deck+':'+a[0];if(a[5]&&seen.indexOf(k)<0){seen.push(k);try{localStorage.setItem('er-seen',JSON.stringify(seen))}catch(e){}}}
 function resetTheme(){const s=document.documentElement.style;['--page','--onpage','--tape','--ontape'].forEach(p=>s.removeProperty(p))}
-function pool(){const it=DECKS[deck].items;return it.map((a,i)=>i).filter(i=>deck==='aes'||world==='All'||(world==='Other'?!['Marvel','DC'].includes(it[i][4].w):it[i][4].w===world))}
+function named(){return [].slice.call(filters.querySelectorAll('button')).map(b=>b.dataset.w).filter(w=>w!=='All'&&w!=='Other')}
+function pool(){const it=DECKS[deck].items;return it.map((a,i)=>i).filter(i=>deck==='aes'||world==='All'||(world==='Other'?named().indexOf(it[i][4].w)<0:it[i][4].w===world))}
 function intro(){
   const d=DECKS[deck];resetTheme();
   face.innerHTML='<div class="tape"></div><div class="no">№ 00</div><h2 class="name">'+d.title+'</h2><p class="desc">'+d.sub+'</p>';
@@ -242,16 +333,18 @@ function setDeck(k){
   hint.textContent='Tap a swatch to copy its hex';intro();
 }
 function render(i,animate){
-  drawer=false;updateTabs();const a=DECKS[deck].items[i],m=a[4],kk=deck+':'+i;theme(a);
+  drawer=false;updateTabs();const a=DECKS[deck].items[i],m=a[4],kk=deck+':'+i,nw=isNew(a);theme(a);
   const file=m?'<div class="file"><div><span>World</span>'+m.w+'</div><div><span>Variant</span>'+m.v+'</div><div><span>Debut</span>'+m.d+'</div></div>':'';
   face.innerHTML=
    '<div class="tape"></div>'+
+   (nw?'<div class="newstamp">New</div>':'')+
    '<div class="no">№ '+String(i+1).padStart(2,'0')+' · of '+DECKS[deck].items.length+'</div>'+
    '<h2 class="name'+(a[0].length>14?' long':'')+'">'+a[0]+'</h2>'+
    '<p class="desc">'+a[1]+'</p>'+
    '<div class="sw">'+a[2].map(c=>'<button class="chip" data-hex="'+c[0]+'"><i style="background:'+c[0]+'"></i><span><b>'+c[1]+'</b><em>'+c[0].toUpperCase()+'</em></span></button>').join('')+'</div>'+
    '<div class="tearwrap"><div class="stub"><div class="lbl"><span>Catalogue</span><button class="keep" data-k="'+kk+'">'+(keeps.indexOf(kk)<0?'Tear & keep':'Kept ✓')+'</button></div>'+file+
    '<ul class="tags">'+a[3].map(o=>'<li>'+o+'</li>').join('')+'</ul></div></div>';
+  markSeen(a);
   if(animate){card.classList.remove('in');void card.offsetWidth;card.classList.add('in')}
 }
 function roll(){
