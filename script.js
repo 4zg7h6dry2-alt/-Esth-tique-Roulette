@@ -174,6 +174,30 @@ const D2="2026-12-15";
 ["2000s Frutiger Metro","Glossy vector flourishes, dynamic silhouettes, music-player graphics, and energetic pop art.","FF0054 00BBF9 CCFF00 121212","Vector Magenta|Cyan Swirl|Lime Accent|Silhouette Black","Wired earbuds|Glossy MP3 player|Floral vector sticker pack"],
 ["Ancient Greco-Roman","Fluted marble columns, laurel wreaths, terracotta amphorae, and sun-drenched courtyards.","F8F9FA C66B3D D4AF37 1D4E89","Pentelic Marble|Amphora Clay|Laurel Gold|Mediterranean Sea","Carved marble bust|Terracotta olive amphora|Bronze oil lamp"]
 ].forEach(r=>A.push(mk(r[0],r[1],r[2],r[3],r[4],D2)));
+const D3="2026-12-15";
+[
+["Petrichor","Wet asphalt after summer rain, damp earth, gray storm clouds, and fresh green leaves.","4A5568 2D4739 8D99AE 5C4A38","Raincloud|Wet Foliage|Puddle Reflection|Damp Soil","Clear umbrella|Wet slate stepping stone|Glass jar of rainwater"],
+["Golden Hour","Warm late-afternoon sunbeams, long amber shadows, glowing dust motes, and nostalgic warmth.","FF9F1C E76F51 F4E4BA 6B4423","Amber Sun|Sunset Coral|Warm Glow|Long Shadow","Brass-framed mirror|Sheer linen curtain|Film camera"],
+["Blue Hour","Deep cobalt twilight just after sunset, glowing streetlights, and quiet atmospheric stillness.","1D3557 457B9D FF9E00 0D1B2A","Twilight Cobalt|Dusk Blue|Distant Window|Evening Shadow","Illuminated streetlamp|Steaming ceramic mug|Wool scarf"],
+["Morning Fog","Dense morning mist, muted silhouettes, damp pine needles, and quiet coastal solitude.","CED4DA 8C9A9E 4A5D4E E9ECEF","Heavy Mist|Fog Grey|Muted Pine|Pale Cloud","Brass foghorn|Knit fisherman beanie|Frosted glass lantern"],
+["Deep Sea / Abyssal","Bioluminescent jellyfish, crushing midnight blue, coral trenches, and oceanic mystery.","03045E 00B4D8 7209B7 000000","Midnight Trench|Bioluminescent Cyan|Deep Violet|Abyss Black","Brass diving helmet|Glass specimen jar|Glowing jellyfish lamp"],
+["Tidepool","Anemone greens, barnacle shells, wet granite, and salty coastal discovery.","2A9D8F E0DCD3 5C677D E76F51","Sea Anemone|Barnacle White|Wet Granite|Starfish Coral","Bucket of seashells|Magnifying glass|Salt-crusted canvas sneakers"],
+["Mushroom Forest","Forest floor fungi, spotted toadstools, damp logs, and woodland foraging.","C1121F F8F9FA 6B4423 556B2F","Amanita Red|Spore White|Rotting Log|Forest Moss","Wicker foraging basket|Folding mushroom knife|Botanical field guide"],
+["Cherry Blossom / Sakura","Delicate petals drifting in a spring breeze, matcha tea, and wooden temple bridges.","FFB7C5 FFF0F3 708238 5C4033","Sakura Petal|Blossom Mist|Matcha Green|Bridge Timber","Lacquered bento box|Ceramic matcha bowl|Pressed cherry blossom"],
+["Lavender Field","Endless rows of fragrant blooms under a warm Provençal summer sun.","7B2CBF C77DFF 8FA998 F4EFE6","Bloom Violet|Sunlit Lavender|Silvery Stem|Linen Sunhat","Bundled dried lavender|Woven market basket|Glass essential oil bottle"],
+["Sunflower Meadow","Towering golden blooms, warm late-summer afternoons, denim overalls, and honeybees.","FFB703 3D2B1F 80B918 8ECAE6","Petal Gold|Seed Brown|Stalk Green|Summer Sky","Mason jar of wildflowers|Woven straw hat|Vintage bicycle"],
+["Volcanic / Basalt","Black lava rock, glowing magma veins, geothermal steam, and stark elemental power.","121212 FF5400 6C757D D90429","Basalt Black|Magma Orange|Volcanic Ash|Ember Red","Chunk of porous lava rock|Obsidian arrowhead|Cast-iron skillet"],
+["Crystal Cave","Shimmering geode caverns, quartz clusters, subterranean pools, and prismatic light.","9D4EDD CAF0F8 2B2D42 FFAFCC","Amethyst|Quartz Ice|Cavern Stone|Rose Quartz","Raw amethyst geode|Brass miner’s lantern|Faceted crystal prism"],
+["Arctic Aurora","Shimmering northern lights in emerald and violet over endless frozen tundra.","0B132B 00FF87 9D4EDD F8F9FA","Polar Night|Aurora Green|Magnetic Violet|Snowdrift","Fur-lined parka hood|Insulated thermos|Brass compass"],
+["Bayou","Spanish moss hanging from cypress trees, murky waters, fireflies, and Southern gothic mystery.","2D3A3A 6B705C 3D2B1F F9C74F","Bayou Water|Spanish Moss|Cypress Bark|Firefly Light","Wooden rowboat oar|Wrought-iron lantern|Glass jar of fireflies"],
+["Alpine Meadow","Wildflowers blooming at high altitude beneath jagged snow-capped mountain peaks.","48CAE4 80B918 FFBE0B ADB5BD","Mountain Sky|Alpine Grass|Buttercup|Granite Peak","Enamel camping mug|Canvas backpack|Pressed edelweiss flower"],
+["Apple Orchard","Crisp autumn apple harvests, wooden cider presses, woven baskets, and dappled sunlight.","9B2226 CA6702 606C38 D4A373","Honeycrisp Red|Spiced Cider|Orchard Leaf|Woven Bushel","Wooden bushel basket|Glass jug of apple cider|Paring knife"],
+["Sandstone Canyon","Towering rock formations, desert wind, juniper trees, and dramatic sunset shadows.","BC6C25 DDA15E 283618 0077B6","Red Rock|Canyon Sand|Desert Juniper|High Desert Sky","Canteen with leather strap|Topographic trail map|Weathered wide-brim hat"],
+["Bamboo Forest","Towering stalks, filtered light, rustling wind, and serene stone pathways.","2D6A4F 95D5B2 6C757D 1B4332","Bamboo Stalk|Filtered Leaf|Path Stone|Deep Shade","Woven bamboo tea whisk|Stone lantern|Bamboo flute"],
+["Glacier","Ancient compressed ice, crevasses, crisp polar air, and stark mineral beauty.","0096C7 CAF0F8 FFFFFF 495057","Glacial Blue|Ice Crystal|Snowpack|Moraine Rock","Steel ice axe|Polarized glacier goggles|Aluminum thermos"],
+["Starlight Desert","Cool midnight sand dunes beneath an unobstructed Milky Way sky.","0B132B C2B280 E0E1DD 3D405B","Desert Night|Moonlit Dune|Milky Way|Shadow Ridge","Woven wool blanket|Brass telescope|Silver lantern"]
+].forEach(r=>A.push(mk(r[0],r[1],r[2],r[3],r[4],D3)));
+
 
 const h=(n,d,w,v,y,hx,nm,pr,pt)=>{const H=hx.split(' '),N=nm.split('|');return [n,d,H.map((x,i)=>['#'+x,N[i]]),pr.split('|'),{w:w,v:v,d:y,p:pt}]};
 const H=[
@@ -355,6 +379,15 @@ ha("Sailor Saturn","A gentle, silent violet with a glaive charm and a very old b
 ].forEach(e=>{const i=H.findIndex(x=>x[0]===e[0]);H[i]=e});
 [
 ha("Iris","A rose-pink, sky-blue Sunny Bay afternoon, with the next song already stuck in her head.","LoliRock","Civilian (Princess of Ephedia)",2014,"FF4D8D FFF3B0 A2D2FF FFFFFF","Rose Pink|Sunny Blonde|Sky Blue|Stage White","Headphones|Canvas tote|Star notebook","Rose & Sky"),
+].forEach(e=>H.push(e));
+
+[
+ha("Doctor Manhattan","A glowing blue physicist drifting far from the people he loves, watching every moment at once.","DC","Watchmen (Jon Osterman)",1986,"00B4D8 00509D 121212 E9ECEF","Quantum Cyan|Cobalt Skin|Void Black|Hydrogen Glow","Wristwatch|Atom model|Grid-ruled notebook"),
+ha("Rorschach","A battered trench coat, a shifting inkblot mask, and a conviction that never blinks.","DC","Watchmen (Walter Kovacs)",1986,"F8F9FA 121212 6B4423 FF9F1C","Ink White|Inkblot Black|Trench Brown|Streetlight Amber","Inkblot mask|Battered trench coat|Handwritten journal"),
+ha("Nite Owl","A gadget-loving nostalgic in retro goggles, wishing the old patrol days weren’t over.","DC","Watchmen (Dan Dreiberg)",1986,"FFBE0B 121212 495057 00B4D8","Owl Gold|Night Suit|Gadget Grey|Goggle Blue","Retro goggles|Owlship model|Owl emblem pin"),
+ha("Silk Spectre","A reluctant legacy heroine stepping out of her mother’s shadow in a bold suit.","DC","Watchmen (Laurie Juspeczyk)",1986,"D90429 F8F9FA 121212 D4AF37","Spectre Red|Suit White|Boot Black|Trim Gold","Costume jumpsuit|Leather boots|Utility belt"),
+ha("The Comedian","A cynical soldier in dark leather, with a smiley pin and a laugh that isn’t funny.","DC","Watchmen (Edward Blake)",1986,"121212 FFBE0B 780000 6C757D","Leather Black|Smiley Yellow|Crimson Stain|Gunmetal","Smiley badge|Cigar|Leather holster"),
+ha("Ozymandias","A calculating genius in royal purple and gold, who plans everything and regrets nothing.","DC","Watchmen (Adrian Veidt)",1986,"5A189A D4AF37 121212 00B4D8","Ozymandias Purple|Pharaoh Gold|Cape Black|Tech Blue","Gold-trimmed cape|Pharaoh crown|Gauntlet")
 ].forEach(e=>H.push(e));
 const face=document.getElementById('face'),card=document.getElementById('card'),btn=document.getElementById('roll'),hint=document.getElementById('hint'),tab=document.getElementById('tab'),ktab=document.getElementById('ktab'),filters=document.getElementById('filters');
 const DECKS={
