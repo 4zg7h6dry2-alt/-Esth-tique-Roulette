@@ -197,6 +197,25 @@ const D3="2026-12-15";
 ["Glacier","Ancient compressed ice, crevasses, crisp polar air, and stark mineral beauty.","0096C7 CAF0F8 FFFFFF 495057","Glacial Blue|Ice Crystal|Snowpack|Moraine Rock","Steel ice axe|Polarized glacier goggles|Aluminum thermos"],
 ["Starlight Desert","Cool midnight sand dunes beneath an unobstructed Milky Way sky.","0B132B C2B280 E0E1DD 3D405B","Desert Night|Moonlit Dune|Milky Way|Shadow Ridge","Woven wool blanket|Brass telescope|Silver lantern"]
 ].forEach(r=>A.push(mk(r[0],r[1],r[2],r[3],r[4],D3)));
+const D4="2026-12-17";
+[
+["High Fantasy","Elven silverwork, ancient leather tomes, enchanted forests, and noble quests.","1B4332 C5A059 F4EFE6 780000","Elven Forest|Crown Gold|Scroll Vellum|Royal Cloak","Wax-sealed parchment map|Silver leaf brooch|Ornate longsword hilt"],
+["Dark Fantasy","Ruined gothic cathedrals, ash-covered battlefields, cursed relics, and grim resilience.","121212 590D22 6C757D 3D312E","Ash Black|Dried Blood|Tarnished Steel|Scorched Wood","Notched iron broadsword|Cracked skull candleholder|Tattered hooded cloak"],
+["Mermaid Lagoon","Iridescent scales, seafoam pearls, sunken shipwrecks, and sunlit turquoise lagoons.","00B4D8 E0AAFF FFAFCC 90E0EF","Lagoon Teal|Iridescent Pearl|Coral Blush|Seafoam","Scallop shell compact|Strand of freshwater pearls|Sea-glass bottle"],
+["Knight’s Honor","Polished plate armor, heraldic banners, tournament grounds, and chivalric honor.","ADB5BD 780000 D4AF37 2B2D42","Polished Steel|Heraldic Crimson|Gilt Trim|Chainmail","Steel gauntlet|Embroidered heraldic shield|Leather sword belt"],
+["Alchemist","Bubbling glass alembics, dried herbs, mortar and pestle, and arcane manuscripts.","2D4739 D4A373 B5835A 2B2118","Herbal Elixir|Amber Glass|Brass Scale|Apothecary Wood","Stone mortar and pestle|Corked glass potion vial|Brass balance scale"],
+["Astrology / Celestial","Zodiac wheels, sun-and-moon motifs, indigo velvet, and brass astrolabes.","10002B FF9E00 E0E1DD 5A189A","Cosmos Indigo|Sun Gold|Moon Silver|Nebula Purple","Brass armillary sphere|Embroidered zodiac tapestry|Crystal gazing ball"],
+["Fae / Changeling","Wild woodland magic, mushroom rings, mischievous charm, and twilight glamour.","3A4F41 CDB4DB C5A059 8F9779","Deep Thicket|Glamour Violet|Fae Gold|Lichen","Ring of dried rowan berries|Silver hand mirror|Mossy crown"],
+["Dragon’s Hoard","Hoarded gold coins, obsidian scales, smoky mountain caverns, and ancient fire.","1A1A1A D90429 D4AF37 495057","Obsidian Scale|Dragonfire|Hoarded Gold|Cave Smoke","Gilded chalice|Charred dragon scale|Heavy iron chest key"],
+["Druid Grove","Standing stone circles, oak mistletoe, seasonal solstices, and earthbound wisdom.","283618 8D877D DDA15E A3B18A","Sacred Oak|Megalith Stone|Solstice Amber|Mistletoe","Carved wooden staff|Bundle of dried mistletoe|Engraved rune stones"],
+["Pirate / Nautical","Weathered galleons, brass spyglasses, treasure maps, and stormy high seas.","1D3557 5C4033 D4AF37 780000","Stormy Sea|Ship Timber|Doubloon Gold|Captain’s Coat","Collapsible brass spyglass|Burnt-edge treasure map|Compass rose"],
+["Necromancer","Bone carvings, black candles, ancient catacombs, and eerie emerald soul-fire.","0A0A0A E5DEC9 00FF87 4A4E69","Catacomb Black|Aged Bone|Soul Fire|Crypt Slate","Carved bone talisman|Melted candle|Leather-bound grimoire"],
+["Arcane Scholar","Floating spellbooks, glowing runes, astronomical towers, and midnight study.","1B263B 00F0FF C5A059 4A1525","Tower Midnight|Rune Cyan|Gilt Binding|Velvet Robe","Glowing crystal orb|Silver astrolabe|Inkwell with quill"],
+["Siren","Storm-tossed cliffs, dark ocean waves, shipwrecked pearls, and haunting twilight melodies.","0D1B2A 415A77 D8E2DC 1A0F14","Abyssal Blue|Storm Wave|Sea Pearl|Wet Rock","Carved bone comb|Pearl-encrusted mirror|Driftwood harp"],
+["Gargoyle / Cathedral","Rain-streaked stone spires, stained-glass rose windows, incense, and gothic arches.","6C757D 780000 1D4E89 2B2D42","Carved Limestone|Stained Ruby|Stained Cobalt|Lead Came","Brass incense censer|Stone gargoyle statuette|Stained-glass panel"],
+["Clockwork / Automaton","Intricate brass gears, porcelain faces, wind-up keys, and delicate mechanical life.","B5835A FAF3E0 3D405B 8C2F39","Gear Brass|Porcelain Face|Tempered Steel|Velvet Lining","Ornate brass wind-up key|Exposed pocket watch|Mechanical songbird"]
+].forEach(r=>A.push(mk(r[0],r[1],r[2],r[3],r[4],D4)));
+
 
 
 const h=(n,d,w,v,y,hx,nm,pr,pt)=>{const H=hx.split(' '),N=nm.split('|');return [n,d,H.map((x,i)=>['#'+x,N[i]]),pr.split('|'),{w:w,v:v,d:y,p:pt}]};
@@ -383,12 +402,12 @@ ha("Iris","A rose-pink, sky-blue Sunny Bay afternoon, with the next song already
 
 [
 ha("Doctor Manhattan","A glowing blue physicist drifting far from the people he loves, watching every moment at once.","DC","Watchmen (Jon Osterman)",1986,"00B4D8 00509D 121212 E9ECEF","Quantum Cyan|Cobalt Skin|Void Black|Hydrogen Glow","Wristwatch|Atom model|Grid-ruled notebook"),
-ha("Rorschach","A battered trench coat, a shifting inkblot mask, and a conviction that never blinks.","DC","Watchmen (Walter Kovacs)",1986,"F8F9FA 121212 6B4423 FF9F1C","Ink White|Inkblot Black|Trench Brown|Streetlight Amber","Inkblot mask|Battered trench coat|Handwritten journal"),
-ha("Nite Owl","A gadget-loving nostalgic in retro goggles, wishing the old patrol days weren’t over.","DC","Watchmen (Dan Dreiberg)",1986,"FFBE0B 121212 495057 00B4D8","Owl Gold|Night Suit|Gadget Grey|Goggle Blue","Retro goggles|Owlship model|Owl emblem pin"),
-ha("Silk Spectre","A reluctant legacy heroine stepping out of her mother’s shadow in a bold suit.","DC","Watchmen (Laurie Juspeczyk)",1986,"D90429 F8F9FA 121212 D4AF37","Spectre Red|Suit White|Boot Black|Trim Gold","Costume jumpsuit|Leather boots|Utility belt"),
+ha("Rorschach","A battered trench coat, a shifting inkblot mask, and a conviction that never blinks.","DC","Watchmen (Walter Kovacs)",1986,"F8F9FA 121212 6B4A2F 4B2E6B","Ink White|Inkblot Black|Overcoat Brown|Pinstripe Purple","Inkblot mask|Battered overcoat|Handwritten journal"),
+ha("Nite Owl","A gadget-loving nostalgic in retro goggles, wishing the old patrol days weren’t over.","DC","Watchmen (Dan Dreiberg)",1986,"7A4B32 8A8D91 E9B824 2B211C","Cowl Brown|Feather Gray|Utility Belt Yellow|Hangar Shadow","Retro goggles|Owlship model|Owl emblem pin"),
+ha("Silk Spectre","A reluctant legacy heroine stepping out of her mother’s shadow in a bold yellow-and-black dress.","DC","Watchmen (Laurie Juspeczyk)",1986,"F4C20D 141414 B8860B F6EBC8","Costume Yellow|Latex Black|Mustard Shadow|Candlelight Cream","Short costume dress|Knee-high boots|Utility belt"),
 ha("The Comedian","A cynical soldier in dark leather, with a smiley pin and a laugh that isn’t funny.","DC","Watchmen (Edward Blake)",1986,"121212 FFBE0B 780000 6C757D","Leather Black|Smiley Yellow|Crimson Stain|Gunmetal","Smiley badge|Cigar|Leather holster"),
 ha("Ozymandias","A calculating genius in royal purple and gold, who plans everything and regrets nothing.","DC","Watchmen (Adrian Veidt)",1986,"5A189A D4AF37 121212 00B4D8","Ozymandias Purple|Pharaoh Gold|Cape Black|Tech Blue","Gold-trimmed cape|Pharaoh crown|Gauntlet")
-].forEach(e=>H.push(e));
+].forEach(e=>{e[5]="2026-12-17";H.push(e)});
 const face=document.getElementById('face'),card=document.getElementById('card'),btn=document.getElementById('roll'),hint=document.getElementById('hint'),tab=document.getElementById('tab'),ktab=document.getElementById('ktab'),filters=document.getElementById('filters');
 const DECKS={
  aes:{items:A,btn:'Draw a card',title:'Your next world',sub:'Press the button and see what you land on.',tab:'Icons →',other:'hero'},
@@ -410,7 +429,7 @@ function theme(a){
 }
 let seen=(()=>{try{return JSON.parse(localStorage.getItem('er-seen'))||[]}catch(e){return []}})();
 function sk(a){const it=DECKS[deck].items;return deck+':'+a[0]+(a[4]&&it.filter(x=>x[0]===a[0]).length>1?'|'+(a[4].p||a[4].v):'')}
-function isNew(a){return !!a[5]&&(Date.now()-Date.parse(a[5]))/864e5<=14&&seen.indexOf(sk(a))<0}
+function isNew(a){if(!a[5])return false;if(/[?&]shownew\b/.test(location.search))return true;return (Date.now()-Date.parse(a[5]))/864e5<=21&&seen.indexOf(sk(a))<0}
 function markSeen(a){const k=sk(a);if(a[5]&&seen.indexOf(k)<0){seen.push(k);try{localStorage.setItem('er-seen',JSON.stringify(seen))}catch(e){}}}
 function resetTheme(){const s=document.documentElement.style;['--page','--onpage','--tape','--ontape'].forEach(p=>s.removeProperty(p))}
 function named(){return [].slice.call(filters.querySelectorAll('button')).map(b=>b.dataset.w).filter(w=>w!=='All'&&w!=='Other')}
@@ -440,11 +459,23 @@ function render(i,animate){
   markSeen(a);
   if(animate){card.classList.remove('in');void card.offsetWidth;card.classList.add('in')}
 }
+let drawn=(()=>{try{return JSON.parse(localStorage.getItem('er-drawn'))||[]}catch(e){return []}})();
+function dk(i){return sk(DECKS[deck].items[i])}
+function pick(p){
+  const it=DECKS[deck].items;
+  let un=p.filter(i=>drawn.indexOf(dk(i))<0);
+  if(!un.length){drawn=drawn.filter(k=>!p.some(i=>dk(i)===k));un=p.slice()}
+  let c=p;
+  if(un.length&&Math.random()<0.5){const nu=un.filter(i=>isNew(it[i]));c=(nu.length&&Math.random()<0.6)?nu:un}
+  let i;do{i=c[Math.floor(Math.random()*c.length)]}while(i===last&&c.length>1);
+  const k=dk(i);if(drawn.indexOf(k)<0){drawn.push(k);try{localStorage.setItem('er-drawn',JSON.stringify(drawn))}catch(e){}}
+  return i;
+}
 function roll(){
   if(busy)return;
   if(drawer){drawer=false;intro();updateTabs()}
   const p=pool();if(!p.length)return;busy=true;
-  let i;do{i=p[Math.floor(Math.random()*p.length)]}while(i===last&&p.length>1);
+  let i=pick(p);
   last=i;let t=0;const it=DECKS[deck].items;
   const f=setInterval(()=>{
     const nm=face.querySelector('.name');
