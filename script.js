@@ -215,6 +215,45 @@ const D4="2026-12-17";
 ["Gargoyle / Cathedral","Rain-streaked stone spires, stained-glass rose windows, incense, and gothic arches.","6C757D 780000 1D4E89 2B2D42","Carved Limestone|Stained Ruby|Stained Cobalt|Lead Came","Brass incense censer|Stone gargoyle statuette|Stained-glass panel"],
 ["Clockwork / Automaton","Intricate brass gears, porcelain faces, wind-up keys, and delicate mechanical life.","B5835A FAF3E0 3D405B 8C2F39","Gear Brass|Porcelain Face|Tempered Steel|Velvet Lining","Ornate brass wind-up key|Exposed pocket watch|Mechanical songbird"]
 ].forEach(r=>A.push(mk(r[0],r[1],r[2],r[3],r[4],D4)));
+const D5="2026-12-19";
+[
+["Cassette Futurism","Chunky computers, tactile mechanical switches, CRT glow, and 1970s spaceflight.","D8CFC4 00FF41 FF5400 2B2D42","Retro Plastic|Phosphor Green|Hazard Orange|Console Grey","Chunky mechanical keyboard|Magnetic reel-to-reel tape|CRT monitor"],
+["Solarpunk Tech","Wood-paneled electronics, living moss walls, kinetic wind sculptures, and clean energy.","2D6A4F D4A373 FFB703 F8F9FA","Living Wall|Bamboo Casing|Solar Cell|Ceramic White","Wooden-cased tablet|Miniature wind turbine|Terrarium desk lamp"],
+["Analog Horror","Grainy VHS static, emergency broadcast tones, late-night television, and uncanny nostalgia.","121212 0000FF D90429 ADB5BD","Static Black|VCR Blue Screen|Alert Red|Snow Static","Unlabeled VHS tape|Bulky CRT television|Handheld camcorder"],
+["Y2K Cyber Chrome","Chrome exoskeletons, liquid metal, futuristic rave visors, and millennium club flyers.","C0C0C0 00B4D8 FFFFFF 1A1A1D","Liquid Chrome|Ice Blue|Gloss White|Carbon Black","Wrap-around sunglasses|Metallic puffer vest|Translucent CD case"],
+["Cyberprep","Sleek, utopian cities, holographic displays, spotless architecture, and smart wearables.","FFFFFF 00F0FF E9ECEF 38B000","Utopian White|Hologram Blue|Brushed Aluminum|Bio-Accent","Transparent glass tablet|Sleek AR glasses|Minimalist pod chair"],
+["Low-Poly / PS1","Nostalgic 1990s 3D video game graphics, pixelated textures, and jagged dreamscapes.","577590 90BE6D F9C74F 2B2D42","Fog Horizon|Pixel Grass|Polygon Gold|Shadow Mesh","Game controller|Memory card|Jewel-case game disc"],
+["Digital Glitch","Corrupted digital files, RGB color splitting, neon artifacts, and chaotic internet art.","FF0054 00FF87 0050FF 0A0A0A","Red Channel|Green Channel|Blue Channel|Dead Pixel","Cracked LCD screen|Tangled HDMI cables|Neon acrylic visor"],
+["Terminal / Hacker","Scrolling code, dark mechanical keyboards, hoodies, and late-night server rooms.","0A0A0A 00FF41 2B2D42 ADB5BD","Terminal Black|Matrix Green|Server Rack|Keycap Grey","Custom mechanical keyboard|Matte laptop|Tangle of Ethernet cables"],
+["Retro-Computing","Floppy disks, dot-matrix printers, rainbow-striped logos, and 1980s home offices.","E5DEC9 4A5568 FF5400 2A9D8F","Beige Tower|Monitor Bezel|Floppy Label|Screen Teal","3.5-inch floppy disk|Coiled telephone cord|Trackball mouse"],
+["Orbital Station","Zero-gravity observation decks, padded walls, velcro straps, and Earthrise views.","F8F9FA 0077B6 FF5400 495057","Module White|Earth Blue|Flight Suit Orange|Airlock Steel","Freeze-dried food pouch|Floating pen on a tether|Window viewport"],
+["Mob Wife","Faux fur coats, bold gold jewelry, espresso martinis, and unapologetic 1990s maximalist glamour.","121212 D4AF37 800020 C87D55","Faux Fur Black|Chunky Gold|Vamp Red|Leopard Print","Oversized gold hoop earrings|Leopard-print coat|Coupe glass of espresso martini"],
+["Tomato Girl","Mediterranean vacation style, linen sundresses, bright accents, and sun-kissed skin.","E63946 FAF3E0 606C38 F4A261","Heirloom Tomato|Crisp Linen|Basil Leaf|Terracotta Sun","Woven raffia tote|Silk headscarf|Ceramic bowl of tomatoes"],
+["Vanilla Girl","Creamy neutrals, cashmere loungewear, warm gourmand scents, and soft-focus coziness.","FAF3E0 E6CCB2 D4A373 FFFFFF","Vanilla Bean|Cashmere Cream|Caramel|Cloud Sock","Ribbed cashmere socks|Glass vanilla perfume bottle|Fluffy claw clip"],
+["Office Siren","1990s corporate chic, narrow glasses, fitted button-downs, and sharp tailored pencil skirts.","1C1C1C 6C757D 800020 FFFFFF","Pinstripe Black|Charcoal Wool|Burgundy Lip|Crisp Poplin","Narrow rectangular glasses|Leather portfolio|Pointed-toe kitten heels"],
+["Eclectic Grandpa","Patterned knitwear, corduroy trousers, vintage baseball caps, and playful retro comfort.","2A9D8F E9C46A E76F51 5C4033","Teal Cardigan|Mustard Corduroy|Rust Argyle|Leather Loafer","Patterned vintage sweater vest|Corduroy dad cap|Leather-strapped watch"],
+["Blokette","Sporty vintage football jerseys paired unexpectedly with ballet flats, ribbons, and dainty skirts.","1D3557 FAD2E1 FFFFFF D90429","Jersey Navy|Satin Ribbon|Crisp Stripe|Team Red","Vintage soccer jersey|Satin hair bows|Leather ballet flats"],
+["Scandi Girl","Effortless Copenhagen street style: oversized knits, straight denim, and claw clips.","FFB7C5 3B5998 FFBE0B F8F9FA","Pastel Knit|Vintage Denim|Butter Yellow|Sneaker White","Chunky sweater|Tortoiseshell claw clip|Woven leather tote"],
+["Dark Feminine","Mysterious, alluring evening elegance with lace, dark florals, velvet, and confident poise.","0A0A0A 590D22 D4AF37 2B2D42","Midnight Velvet|Black Cherry|Gold Perfume|Smoky Shadow","Cut-crystal perfume flacon|Lace gloves|Lipstick tube"],
+["Light Feminine","Soft, radiant daytime grace with flowing chiffon, pearl accents, and pastel florals.","FFF0F3 F8F9FA F4ACB7 E6C27A","Blush Chiffon|Pearl White|Peony Pink|Dainty Gold","Freshwater pearl bracelet|Floral silk scarf|Leather handbag"],
+["Coastal Cowgirl","Sun-bleached cowboy boots, breezy lace dresses, turquoise jewelry, and beach bonfires.","F8F9FA D2B48C 48CAE4 8D99AE","Eyelet Lace|Suede Boot|Turquoise Stone|Driftwood","Worn leather cowboy boots|Woven straw cowboy hat|Turquoise cuff bracelet"],
+["Avant-Garde","Experimental sculptural silhouettes, asymmetric tailoring, monochrome drama, and wearable art.","0A0A0A F8F9FA 6C757D D90429","Architectural Black|Gallery White|Raw Slate|Single Slash Red","Sculptural pleated coat|Geometric platform boots|Asymmetrical silver ring"],
+["Model Off-Duty","Effortless NYC street style with oversized leather blazers, straight-leg jeans, and dark sunglasses.","121212 457B9D FFFFFF 495057","Leather Blazer|Vintage Denim Blue|Baby Tee|Asphalt","Oversized leather jacket|Rectangular sunglasses|Iced matcha cup"],
+["Preppy / Ivy League","Classic collegiate heritage, Oxford shirts, crest blazers, and autumn campus quads.","1B263B 780000 C2B280 2D4739","Varsity Navy|Crimson Tie|Chino Khaki|Ivy Green","Striped silk necktie|Leather penny loafers|Canvas varsity tote"],
+["Athleisure","Sleek matching workout sets, oversized hoodies, crisp sneakers, and wellness errands.","2B2D42 E9ECEF FFFFFF 8FA998","Slate Legging|Heather Grey|Crew Sock|Matcha","Insulated stainless tumbler|Crew socks|Sleek baseball cap"],
+["Boho Chic","Flowing maxi skirts, layered silver rings, fringed suede bags, and sunlit artisan markets.","C87D55 FAF3E0 2A9D8F 8B5E34","Cognac Suede|Crochet Cream|Turquoise|Tooled Leather","Fringed crossbody bag|Stack of silver rings|Wide-brimmed felt hat"],
+["Pottery Studio","Cool wet stoneware clay, wooden ribs, splattered canvas aprons, and kiln-fired glazes.","A68A64 E0DCD3 457B9D 5C4033","Raw Stoneware|Slip Cream|Celadon Glaze|Wooden Rib","Wooden pottery rib|Bisque-fired mug|Clay-stained canvas apron"],
+["Printmaking / Letterpress","Heavy cotton rag paper, oil-based block ink, carved linoleum, and lead type.","121212 FAF3E0 9B2226 6C757D","Relief Ink|Cotton Rag|Linocut Red|Lead Type","Rubber ink brayer|Carved linoleum block|Wooden drawer of letterpress type"],
+["Darkroom Photography","A safelight glow, chemical trays, hanging wet negatives, and tactile silver prints.","780000 0A0A0A D8CFC4 495057","Safelight Red|Darkroom Black|Photo Paper|Film Strip","Metal film developing tank|Strip of 35mm negatives|Wooden clothespins"],
+["Botanical Illustration","Delicate watercolor washes, fine-liner ink pens, magnifying loupes, and herbarium sheets.","606C38 F7F3EE C9184A 3D312E","Leaf Wash|Hot-Press Paper|Petal Pigment|Sepia Nib","Sable watercolor brush|Brass jeweler’s loupe|Pressed botanical specimen"],
+["Bookbinding","Marbled endpapers, waxed linen thread, bone folders, and gilded leather spines.","590D22 1D4E89 D4AF37 F4EFE6","Morocco Leather|Marbled Blue|Gold Tooling|Signature Paper","Smooth bone folder|Spool of waxed linen thread|Marbled paper sheet"],
+["Stained Glass Workshop","Jewel-toned glass shards, copper foil tape, soldering irons, and sunlit windows.","D90429 FFB703 0077B6 495057","Ruby Glass|Amber Glass|Cobalt Glass|Lead Solder","Glass scorer tool|Roll of copper foil|Stained-glass sun catcher"],
+["Textile / Weaving Loom","Hand-dyed wool skeins, wooden shuttles, raw linen warps, and tactile tapestries.","C66B3D 1D3557 E9C46A F4EFE6","Madder Terracotta|Indigo Vat|Weld Yellow|Raw Warp","Wooden boat shuttle|Skein of hand-dyed wool|Brass tapestry comb"],
+["Calligraphy / Scriptorium","Sumi ink stones, pointed brass nibs, deckle-edged envelopes, and wax seals.","121212 F7F3EE 800020 C5A059","India Ink|Deckle Paper|Sealing Wax|Brass Holder","Oblique pen holder|Carved inkstone|Brass wax seal stamp"],
+["Zine / DIY Press","Photocopied collages, staple-bound booklets, cut-out magazine letters, and punk spirit.","F8F9FA 121212 FF0054 FFBE0B","Copy Paper|Toner Black|Highlighter Pink|Construction Yellow","Heavy-duty stapler|Glue stick|Stack of photocopied zines"],
+["Sculpture Atelier","Marble dust, steel calipers, wet armature clay, and dramatic skylight shadows.","E9ECEF 8D99AE 5C5346 2B2D42","Marble Dust|Plaster Cast|Modeling Clay|Iron Armature","Wooden sculpting calipers|Plaster hand cast|Wire-end clay tool"]
+].forEach(r=>A.push(mk(r[0],r[1],r[2],r[3],r[4],D5)));
+
 
 
 
@@ -410,7 +449,7 @@ ha("Ozymandias","A calculating genius in royal purple and gold, who plans everyt
 ].forEach(e=>{e[5]="2026-12-17";H.push(e)});
 
 [ha("Steven Universe","A warm-hearted Beach City kid in a star tee, with a rose shield and a big ukulele heart.","Steven Universe","Classic Star Tee (2013)",2013,"FF5A5F FFBE0B 1D4E89 FF85A1","Star Coral|Star Gold|Denim Blue|Shield Rose","Shield|Ukulele|Backpack"),
-ha("Steven Universe","A reflective teen in a letterman jacket, growing up and still wearing the star.","Steven Universe","Future Letterman Jacket (2019)",2013,"121212 FF7096 00B4D8 FFBE0B","Jacket Black|Trim Pink|Teal Tee|Star Gold","Letterman jacket|Greenhouse dome|Steering wheel"),
+ha("Steven Universe","A grown-up Steven in a pink varsity jacket over his star tee, still figuring himself out.","Steven Universe","Future Varsity Jacket (2019)",2013,"FF7096 FFFFFF 121212 FFBE0B","Varsity Pink|Trim White|Future Tee Black|Star Gold","Letterman jacket|Greenhouse dome|Steering wheel"),
 ha("Garnet","A calm, rhythmic leader behind triangular shades, with gauntlets that mean business.","Steven Universe","Classic Visor (2013)",2013,"590D22 D90429 121212 FF85A1","Garnet Plum|Shoulder Crimson|Bodysuit Black|Visor Tint","Gauntlets|Visor|Warp pad"),
 ha("Garnet","A dreamy swirl of new love, drifting in sky-blue and rose-pink clouds.","Steven Universe","Cotton Candy Regeneration (2015)",2013,"FFAFCC A2D2FF 9B5DE5 F8F9FA","Cotton Pink|Cotton Blue|Twilight Violet|Cloud White","Visor|Ribbon|Cape"),
 ha("Garnet","A joyful wedding fusion in crisp white and a tailored dark jacket.","Steven Universe","Wedding Fusion (2018)",2013,"FFFFFF 1B263B FF007F 48CAE4","Gown White|Suit Navy|Bouquet Magenta|Ring Cyan","Bouquet|Ring|Visor"),
@@ -418,15 +457,15 @@ ha("Amethyst","A scrappy kindergarten rebel in torn leggings, with a spiked whip
 ha("Amethyst","A confident big sister in a cropped jacket and star-cut shorts.","Steven Universe","Future White Jacket (2019)",2013,"FFFFFF 7B2CBF 1D4E89 FFBE0B","Jacket White|Skin Violet|Shorts Indigo|Star Gold","Cropped jacket|Whip|Skateboard"),
 ha("Pearl","A poised perfectionist in a pale tunic, with a spear and a ballet-slipper step.","Steven Universe","Classic Ballet (2013)",2013,"A2D2FF FFBE0B FFB5A7 FFFFFF","Tunic Sky|Sash Gold|Hair Peach|Pearl White","Spear|Ribbon|Hourglass"),
 ha("Pearl","A biker-chic makeover in a cropped moto jacket, cuffed jeans, and fierce confidence.","Steven Universe","1980s Rebel Jacket (2016)",2013,"FF7096 457B9D FFFFFF FFB5A7","Moto Pink|Cuffed Denim|Tank White|Hair Peach","Moto jacket|Motorcycle helmet|Bass guitar"),
-ha("Pearl","A modern mentor in a seafoam blazer, finally free to be herself.","Steven Universe","Future Blazer (2019)",2013,"2A9D8F FFAFCC 1D3557 F8F9FA","Blazer Teal|Lapel Pink|Trouser Navy|Shirt White","Blazer|Smartphone|Spear"),
+ha("Pearl","A sleek turquoise blazer with a pink lining, and the glow of someone finally free.","Steven Universe","Future Blazer (2019)",2013,"7DD3C8 FFAFCC 2A9D8F 5F9EA0","Blazer Turquoise|Lining Pink|Strapless Teal|Cadet Leggings","Blazer|Smartphone|Spear"),
 ha("Rose Quartz","A mythic, compassionate rebel leader in a tiered gown with cascading pink curls.","Steven Universe","Classic Gown (2013)",2013,"FF85A1 FFFFFF FF4D8D D4AF37","Curl Rose|Tiered Gown|Gem Pink|Hilt Gold","Broadsword|Scabbard|Tiered gown"),
 ha("Connie Maheswaran","A bookish heroine turned swordfighter, in training teal with a magenta sash.","Steven Universe","Sword Training (2015)",2013,"00B4D8 FF007F 5C4033 D4AF37","Training Teal|Sash Magenta|Hair Espresso|Hilt Gold","Broadsword|Glasses|Hardcover tome"),
 ha("White Diamond","A towering, radiant matriarch in a star cape, all sharp silhouette and polished glow.","Steven Universe","Starlight Sovereign (2018)",2018,"FFFFFF E9ECEF FFAFCC CAF0F8","Starlight White|Silver Sheen|Iridescent Pink|Iridescent Cyan","Star cape|Towering heels|Throne"),
 ha("Yellow Diamond","A commanding strategist in sharp golden armor, with lightning in her stare.","Steven Universe","Military Armor (2016)",2016,"FFBE0B 9A8C38 FFF3B0 3D2B1F","Diamond Gold|Tunic Olive|Lightning Glow|Boot Umber","Helmet|Shoulder plates|Control console"),
 ha("Blue Diamond","A melancholic, regal aristocrat wrapped in sweeping blue robes and falling tears.","Steven Universe","Mourning Cloak (2016)",2015,"00509D 48CAE4 1B263B CAF0F8","Sovereign Blue|Tear Cyan|Hood Shadow|Aura Mist","Hooded cloak|Palanquin|Comb"),
 ha("Pink Diamond","A playful, rebellious youngest Diamond in a ruffled magenta bodice and puff shorts.","Steven Universe","Jester Court (2018)",2018,"FF007F FFAFCC FFFFFF FF4D8D","Diamond Magenta|Ruff Pink|Stocking White|Gem Rose","Puff shorts|Communicator orb|Palanquin"),
-ha("Spinel","A manic, heart-broken cartoon anarchist with magenta pigtails and a glowing scythe.","Steven Universe","Rejuvenator Villain (2019)",2019,"FF007F 590D22 FF85A1 121212","Spinel Magenta|Boot Claret|Scythe Glow|Mascara Streak","Rejuvenator scythe|Injector|Pigtails"),
-ha("Spinel","Bubbly, retro-cartoon sweetness with heart-shaped buns and springy cheer.","Steven Universe","Garden Innocence (2019)",2019,"FF7096 FFAFCC FFFFFF FF007F","Sweet Pink|Pastel Skirt|Glove White|Heart Gem","Ribbon|Carousel|Heart gem"),
+ha("Spinel","A manic, heart-broken cartoon anarchist with magenta pigtails and a glowing scythe.","Steven Universe","Rejuvenator Villain (2019)",2019,"FF007F 590D22 FF85A1 121212","Spinel Magenta|Boot Claret|Scythe Glow|Mascara Streak","Rejuvenator scythe|Injector|Hair ties"),
+ha("Spinel","Bubbly, retro-cartoon sweetness with heart-shaped buns and springy cheer.","Steven Universe","Garden Innocence (2019)",2019,"FF7096 FFAFCC FFFFFF FF007F","Sweet Pink|Pastel Skirt|Glove White|Heart Gem","Ribbon|Carousel|Heart charm"),
 ha("Yellow Pearl","A theatrical, runway-posing attendant in a sheer lemon skirt.","Steven Universe","Court Attendant (2016)",2016,"FFF3B0 FFBE0B FF9F1C FFFFFF","Chiffon Lemon|Skin Gold|Hair Amber|Tights White","Sheer skirt|Mirror|Headpiece"),
 ha("Blue Pearl","A serene, artistic attendant behind a veil of bangs, sketching in quiet.","Steven Universe","Sketchbook Attendant (2016)",2015,"48CAE4 0077B6 CAF0F8 1D3557","Pearl Aqua|Skirt Cobalt|Veil Mist|Shadow Blue","Sketchpad|Sheer skirt|Stylus"),
 ha("Pink Pearl (Volleyball)","A graceful, resilient gymnast with a ribbon wand and delicate poise.","Steven Universe","Cracked-Eye Ribbon (2018)",2018,"FF85A1 FFAFCC FFFFFF 9B5DE5","Ribbon Rose|Tunic Blush|Stocking White|Crack Violet","Ribbon wand|Ballet flats|Cape"),
@@ -462,9 +501,12 @@ ha("Malachite","An unstable, monstrous fusion in venomous sea-green, trailing wa
 ].forEach(e=>{e[5]="2026-12-17";H.push(e)});
 
 const face=document.getElementById('face'),card=document.getElementById('card'),btn=document.getElementById('roll'),hint=document.getElementById('hint'),tab=document.getElementById('tab'),ktab=document.getElementById('ktab'),filters=document.getElementById('filters');
+const SHOWS=['LoliRock','Sailor Moon','Steven Universe'];
+const S=[];for(let i=H.length-1;i>=0;i--){if(SHOWS.indexOf(H[i][4].w)>=0)S.unshift(H.splice(i,1)[0])}
 const DECKS={
- aes:{items:A,btn:'Draw a card',title:'Your next world',sub:'Press the button and see what you land on.',tab:'Icons →',other:'hero'},
- hero:{items:H,btn:'Draw an icon',title:'Who’s stepping in?',sub:'Pick a world, then draw an icon.',tab:'← Aesthetics',other:'aes'}
+ aes:{items:A,btn:'Draw a card',title:'Your next world',sub:'Press the button and see what you land on.',tab:'Icons →',other:'hero',worlds:null},
+ hero:{items:H,btn:'Draw an icon',title:'Who’s stepping in?',sub:'Pick a world, then draw an icon.',tab:'Shows →',other:'show',worlds:['All','Marvel','DC','Sanrio','Other']},
+ show:{items:S,btn:'Draw a character',title:'What are we watching?',sub:'Pick a show, then draw a character.',tab:'Aesthetics →',other:'aes',worlds:['All'].concat(SHOWS)}
 };
 let deck='aes',world='All',last=-1,busy=false,drawer=false;
 function load(){try{return (JSON.parse(localStorage.getItem('er-keep'))||[]).filter(k=>{const p=k.split(':');return DECKS[p[0]]&&DECKS[p[0]].items[p[1]]})}catch(e){return []}}
@@ -491,10 +533,10 @@ function intro(){
   const d=DECKS[deck];resetTheme();
   face.innerHTML='<div class="tape"></div><div class="no">№ 00</div><h2 class="name">'+d.title+'</h2><p class="desc">'+d.sub+'</p>';
 }
+function buildFilters(){const w=DECKS[deck].worlds;filters.hidden=!w;filters.innerHTML=w?w.map(x=>'<button data-w="'+x+'"'+(x==='All'?' class="on"':'')+'>'+x+'</button>').join(''):''}
 function setDeck(k){
   deck=k;world='All';last=-1;const d=DECKS[k];
-  drawer=false;btn.textContent=d.btn;updateTabs();filters.hidden=(k!=='hero');
-  filters.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.w==='All'));
+  drawer=false;btn.textContent=d.btn;updateTabs();buildFilters();
   hint.textContent='Tap a swatch to copy its hex';intro();
 }
 function render(i,animate){
@@ -546,7 +588,7 @@ function slideTo(k){
   if(busy)return;
   if(reduce.matches){setDeck(k);return}
   busy=true;
-  const dir=k==='hero'?1:-1,out=[];
+  const dir=1,out=[];
   out.push(card.animate([{transform:'translateX(0) rotate(-.6deg)',opacity:1},{transform:'translateX('+(-dir*115)+'%) rotate('+(-dir*4)+'deg)',opacity:0}],{duration:260,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'}));
   if(!filters.hidden)out.push(filters.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX('+(-dir*115)+'%)',opacity:0}],{duration:260,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'}));
   out[0].finished.then(()=>{
@@ -567,17 +609,18 @@ btn.addEventListener('click',roll);
 function rv(a,d){const it=DECKS[d].items;return a[4]&&it.filter(x=>x[0]===a[0]).length>1?'<small class="rv"> · '+(a[4].p||a[4].v)+'</small>':''}
 function openDrawer(){
   drawer=true;resetTheme();updateTabs();
-  const names={aes:'Aesthetics',hero:'Icons'};
+  const names={aes:'Aesthetics',hero:'Icons',show:'Shows'};
   const row=k=>{const p=k.split(':'),a=DECKS[p[0]].items[p[1]];return '<li><button class="krow" data-k="'+k+'"><span class="strip">'+a[2].map(c=>'<s style="background:'+c[0]+'"></s>').join('')+'</span>'+a[0]+rv(a,p[0])+'</button><button class="kx" data-rm="'+k+'" aria-label="Remove">×</button></li>'};
-  const groups=['aes','hero'].map(d=>{const ks=keeps.filter(k=>k.split(':')[0]===d);return ks.length?'<div class="sect">'+names[d]+'</div><ul class="keeps">'+ks.map(row).join('')+'</ul>':''}).join('');
+  const groups=['aes','hero','show'].map(d=>{const ks=keeps.filter(k=>k.split(':')[0]===d);return ks.length?'<div class="sect">'+names[d]+'</div><ul class="keeps">'+ks.map(row).join('')+'</ul>':''}).join('');
   face.innerHTML='<div class="tape"></div><div class="no">Keepsakes · '+keeps.length+'</div><h2 class="name">Your drawer</h2>'+(keeps.length?groups:'<p class="desc">Nothing kept yet. Tear a card to save it here.</p>');
 }
 ktab.addEventListener('click',()=>{if(drawer){drawer=false;updateTabs();if(last>=0)render(last,false);else intro()}else openDrawer()});
 card.addEventListener('click',e=>{
   const k=e.target.closest('.keep'),r=e.target.closest('.krow'),x=e.target.closest('.kx');
   if(k){const n=keeps.indexOf(k.dataset.k);if(n<0)keeps.push(k.dataset.k);else keeps.splice(n,1);save();k.textContent=n<0?'Kept ✓':'Tear & keep';updateTabs()}
-  else if(r){const p=r.dataset.k.split(':');deck=p[0];world='All';last=+p[1];btn.textContent=DECKS[deck].btn;filters.hidden=(deck!=='hero');filters.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.w==='All'));render(+p[1],true)}
+  else if(r){const p=r.dataset.k.split(':');deck=p[0];world='All';last=+p[1];btn.textContent=DECKS[deck].btn;buildFilters();render(+p[1],true)}
   else if(x){keeps=keeps.filter(v=>v!==x.dataset.rm);save();openDrawer()}
 });
+buildFilters();
 updateTabs();
 intro();
