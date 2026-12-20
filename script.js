@@ -502,13 +502,11 @@ ha("Malachite","An unstable, monstrous fusion in venomous sea-green, trailing wa
 
 const face=document.getElementById('face'),card=document.getElementById('card'),btn=document.getElementById('roll'),hint=document.getElementById('hint'),tab=document.getElementById('tab'),ktab=document.getElementById('ktab'),filters=document.getElementById('filters');
 const SHOWS=['LoliRock','Sailor Moon','Steven Universe'];
-const S=[];for(let i=H.length-1;i>=0;i--){if(SHOWS.indexOf(H[i][4].w)>=0)S.unshift(H.splice(i,1)[0])}
 const DECKS={
  aes:{items:A,btn:'Draw a card',title:'Your next world',sub:'Press the button and see what you land on.',tab:'Icons →',other:'hero',worlds:null},
- hero:{items:H,btn:'Draw an icon',title:'Who’s stepping in?',sub:'Pick a world, then draw an icon.',tab:'Shows →',other:'show',worlds:['All','Marvel','DC','Sanrio','Other']},
- show:{items:S,btn:'Draw a character',title:'What are we watching?',sub:'Pick a show, then draw a character.',tab:'Aesthetics →',other:'aes',worlds:['All'].concat(SHOWS)}
+ hero:{items:H,btn:'Draw an icon',title:'Who’s stepping in?',sub:'Pick a world, then draw an icon.',tab:'← Aesthetics',other:'aes',worlds:['All','Marvel','DC','Sanrio','Shows','Other']}
 };
-let deck='aes',world='All',last=-1,busy=false,drawer=false;
+let deck='aes',world='All',subw='All',last=-1,busy=false,drawer=false;
 function load(){try{return (JSON.parse(localStorage.getItem('er-keep'))||[]).filter(k=>{const p=k.split(':');return DECKS[p[0]]&&DECKS[p[0]].items[p[1]]})}catch(e){return []}}
 function save(){try{localStorage.setItem('er-keep',JSON.stringify(keeps))}catch(e){}}
 let keeps=load();
@@ -527,15 +525,18 @@ function sk(a){const it=DECKS[deck].items;return deck+':'+a[0]+(a[4]&&it.filter(
 function isNew(a){if(!a[5])return false;if(/[?&]shownew\b/.test(location.search))return true;return (Date.now()-Date.parse(a[5]))/864e5<=21&&seen.indexOf(sk(a))<0}
 function markSeen(a){const k=sk(a);if(a[5]&&seen.indexOf(k)<0){seen.push(k);try{localStorage.setItem('er-seen',JSON.stringify(seen))}catch(e){}}}
 function resetTheme(){const s=document.documentElement.style;['--page','--onpage','--tape','--ontape'].forEach(p=>s.removeProperty(p))}
-function named(){return [].slice.call(filters.querySelectorAll('button')).map(b=>b.dataset.w).filter(w=>w!=='All'&&w!=='Other')}
-function pool(){const it=DECKS[deck].items;return it.map((a,i)=>i).filter(i=>deck==='aes'||world==='All'||(world==='Other'?named().indexOf(it[i][4].w)<0:it[i][4].w===world))}
+function named(){return [].slice.call(filters.querySelectorAll('button:not(.subpill)')).map(b=>b.dataset.w).filter(w=>w!=='All'&&w!=='Other'&&w!=='Shows')}
+function pool(){const it=DECKS[deck].items;return it.map((a,i)=>i).filter(i=>{if(deck==='aes'||world==='All')return true;const w=it[i][4].w;if(world==='Shows')return SHOWS.indexOf(w)>=0&&(subw==='All'||w===subw);if(world==='Other')return named().indexOf(w)<0&&SHOWS.indexOf(w)<0;return w===world})}
 function intro(){
   const d=DECKS[deck];resetTheme();
   face.innerHTML='<div class="tape"></div><div class="no">№ 00</div><h2 class="name">'+d.title+'</h2><p class="desc">'+d.sub+'</p>';
 }
-function buildFilters(){const w=DECKS[deck].worlds;filters.hidden=!w;filters.innerHTML=w?w.map(x=>'<button data-w="'+x+'"'+(x==='All'?' class="on"':'')+'>'+x+'</button>').join(''):''}
+function buildFilters(){const w=DECKS[deck].worlds;filters.hidden=!w;if(!w){filters.innerHTML='';return}
+  let h=w.map(x=>'<button data-w="'+x+'"'+(x===world?' class="on"':'')+'>'+x+'</button>').join('');
+  if(deck==='hero'&&world==='Shows')h+='<i class="br"></i>'+['All'].concat(SHOWS).map(s=>'<button class="subpill'+(s===subw?' on':'')+'" data-s="'+s+'">'+(s==='All'?'All':s)+'</button>').join('');
+  filters.innerHTML=h}
 function setDeck(k){
-  deck=k;world='All';last=-1;const d=DECKS[k];
+  deck=k;world='All';subw='All';last=-1;const d=DECKS[k];
   drawer=false;btn.textContent=d.btn;updateTabs();buildFilters();
   hint.textContent='Tap a swatch to copy its hex';intro();
 }
@@ -588,7 +589,7 @@ function slideTo(k){
   if(busy)return;
   if(reduce.matches){setDeck(k);return}
   busy=true;
-  const dir=1,out=[];
+  const dir=k==='hero'?1:-1,out=[];
   out.push(card.animate([{transform:'translateX(0) rotate(-.6deg)',opacity:1},{transform:'translateX('+(-dir*115)+'%) rotate('+(-dir*4)+'deg)',opacity:0}],{duration:260,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'}));
   if(!filters.hidden)out.push(filters.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX('+(-dir*115)+'%)',opacity:0}],{duration:260,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'}));
   out[0].finished.then(()=>{
@@ -601,24 +602,24 @@ function slideTo(k){
 tab.addEventListener('click',()=>slideTo(DECKS[deck].other));
 filters.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  world=b.dataset.w;last=-1;
-  filters.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
-  hint.textContent=world==='All'?'Drawing from all worlds':'Drawing from '+world+' only';
+  if(b.dataset.s!==undefined){subw=b.dataset.s;last=-1;buildFilters();hint.textContent=subw==='All'?'Drawing from all shows':'Drawing from '+subw+' only';return}
+  world=b.dataset.w;subw='All';last=-1;buildFilters();
+  hint.textContent=world==='All'?'Drawing from all worlds':(world==='Shows'?'Drawing from all shows':'Drawing from '+world+' only');
 });
 btn.addEventListener('click',roll);
 function rv(a,d){const it=DECKS[d].items;return a[4]&&it.filter(x=>x[0]===a[0]).length>1?'<small class="rv"> · '+(a[4].p||a[4].v)+'</small>':''}
 function openDrawer(){
   drawer=true;resetTheme();updateTabs();
-  const names={aes:'Aesthetics',hero:'Icons',show:'Shows'};
+  const names={aes:'Aesthetics',hero:'Icons'};
   const row=k=>{const p=k.split(':'),a=DECKS[p[0]].items[p[1]];return '<li><button class="krow" data-k="'+k+'"><span class="strip">'+a[2].map(c=>'<s style="background:'+c[0]+'"></s>').join('')+'</span>'+a[0]+rv(a,p[0])+'</button><button class="kx" data-rm="'+k+'" aria-label="Remove">×</button></li>'};
-  const groups=['aes','hero','show'].map(d=>{const ks=keeps.filter(k=>k.split(':')[0]===d);return ks.length?'<div class="sect">'+names[d]+'</div><ul class="keeps">'+ks.map(row).join('')+'</ul>':''}).join('');
+  const groups=['aes','hero'].map(d=>{const ks=keeps.filter(k=>k.split(':')[0]===d);return ks.length?'<div class="sect">'+names[d]+'</div><ul class="keeps">'+ks.map(row).join('')+'</ul>':''}).join('');
   face.innerHTML='<div class="tape"></div><div class="no">Keepsakes · '+keeps.length+'</div><h2 class="name">Your drawer</h2>'+(keeps.length?groups:'<p class="desc">Nothing kept yet. Tear a card to save it here.</p>');
 }
 ktab.addEventListener('click',()=>{if(drawer){drawer=false;updateTabs();if(last>=0)render(last,false);else intro()}else openDrawer()});
 card.addEventListener('click',e=>{
   const k=e.target.closest('.keep'),r=e.target.closest('.krow'),x=e.target.closest('.kx');
   if(k){const n=keeps.indexOf(k.dataset.k);if(n<0)keeps.push(k.dataset.k);else keeps.splice(n,1);save();k.textContent=n<0?'Kept ✓':'Tear & keep';updateTabs()}
-  else if(r){const p=r.dataset.k.split(':');deck=p[0];world='All';last=+p[1];btn.textContent=DECKS[deck].btn;buildFilters();render(+p[1],true)}
+  else if(r){const p=r.dataset.k.split(':');deck=p[0];world='All';subw='All';last=+p[1];btn.textContent=DECKS[deck].btn;buildFilters();render(+p[1],true)}
   else if(x){keeps=keeps.filter(v=>v!==x.dataset.rm);save();openDrawer()}
 });
 buildFilters();
